@@ -23,10 +23,10 @@ Added example of using multimark in user manual.
 
 
 ## Test environments
-* local OS X install, R 4.4.2
+* local OS X install, R 4.6.2
 * devtools::check_win_release()
 * devtools::check_win_devel()
-* rhub::rhub_check()
+* usethis::use_github_action()
 
 ## R CMD check results
 There were no ERRORs or WARNINGs in local OS X install, win_release(), win_devel().
