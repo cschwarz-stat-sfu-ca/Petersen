@@ -1,0 +1,662 @@
+---
+title: "Chapter 03"
+toc: true
+toc-depth: 3
+---
+
+
+# Basic Sampling protocols and estimation
+
+## Conceptual basis
+
+The fundamental goal of a Petersen study is to estimate $N$, the
+number of animals (the abundance) in the population of interest.
+
+The idealized protocol consists of an initial capture of $n_1$ animals
+from the population. These animals are given a
+mark or tag (@fig-tagtypes).
+
+![Common tag types and tagging locations. Diagram taken from XXXX.](../Images/tagtypes.png){#fig-tagtypes }
+
+Marks or tags fall into two general categories. Batch marks
+are simple marks that only identify that an animal was captured at a
+particular occasion. It is impossible to identify individual animals
+from batch marks. While batch marking is sufficient for the Petersen and
+other two-sample methods, modern practice is to use individually
+numbered tags so that the capture history of each individual animal can
+be determined and individual animals can be identified from each other.
+
+The marked/tagged animals are then returned to the population. After
+allowing the marked and remaining unmarked animals to mix, a second
+sample of size $n_2$ is selected. Each animal in the second sample is
+examined, and a count of the number of animals marked in the first
+sample and now recaptured, $m_2$ is taken.
+
+The summary statistics $n_1$, $n_2$, and $m_2$ are sufficient statistics
+for this study. Modern practice is to record information in terms
+of capture histories rather than these summary statistics. A capture
+history, $\omega$ is a vector where component $i$ of the vector takes
+the value of $1$ if an animal was captured at sampling event (time) $i$
+and the value $0$ if the animal was not captured at the sampling event
+(time) $i$. Because the Petersen study only has two capture
+occasions, all capture histories are of length 2 where:
+
+-   $\omega=\{1,1\}$ represents an animal captured at both sampling
+    occasions.
+-   $\omega=\{1,0\}$ represents an animal captured at the first occasion
+    but not at the second occasion.
+-   $\omega=\{0,1\}$ represents an animal not captured at the first
+    occasion but captured at the second occasion.
+-   $\omega=\{0,0\}$ represents animals not captured at either sampling
+    occasion (not observable).
+
+The notation $n_\omega$ represents the number of animals with capture
+history $\omega$. Note that
+
+-   $N=n_{\{0,0\}}+n_{\{0,1\}}+n_{\{1,0\}}+n_{\{1,1\}}$,
+-   $n_1=n_{\{1,0\}}+n_{\{1,1\}}$,
+-   $n_2=n_{\{0,1\}}+n_{\{1,1\}}$ and
+-   $m_2=n_{\{1,1\}}$.
+
+The capture history notation is especially convenient for more complex
+capture-recapture studies. Both notations will be used in this monograph.
+
+The fundamental estimating equation is based on the idea that the
+proportion of marked animals in the second sample should be
+approximately equal to the proportion of animals initially captured:
+
+$$\frac{m_2}{n_2} \approx \frac{n_1}{N}$$
+
+By rearranging this relation, the Petersen estimator (@eq-NhatBasic) is
+obtained
+
+$$\widehat{N}_{Petersen} = \frac{n_1 n_2}{m_2}$$ {#eq-NhatBasic}
+
+The estimated capture probabilities at each sample occasion can also be
+obtained: $$\widehat{p}_1 = \frac{n_1}{\widehat{N}} = \frac{m_2}{n_2}$$
+$$\widehat{p}_2 = \frac{n_2}{\widehat{N}} = \frac{m_2}{n_1}$$
+
+If $\widehat{N}$ is to be a sensible estimator of $N$, several
+assumptions must be made. The effects of violations of these assumptions
+will be discussed in @sec-assviolations.
+
+Following Seber (1982) these assumptions are:
+
+1.  **Closure.** In other words, no animals leave the
+    population (by death or emigration) and no animals enter the
+    population (by internal births or immigration) between sampling
+    occasions.
+
+2.  **Homogeneity.** This assumption can be satisfied in a number of ways. 
+    All animals have the same probability of capture at the first
+    occasion, or all animals have the same probability of capture at the
+    second occasion, or the second sample is a simple random sample
+    selected from the entire population, i.e., each animals is captured
+    or not captured independently of every other animal with the same
+    probability. This assumption allows for some latitude in the
+    study. For example, fish may be conveniently marked in the
+    first sample without worrying about randomization if the
+    scientist is sure that the second sample is a random sample from
+    the entire population. Of course, it is likely wise to make such a
+    strong assumption and randomization in each sample is highly
+    recommended.
+
+3.  **No impact of marking.** Marking the animal does not affects its subsequent survival or catchability,
+    i.e., all animals in the second sample, regardless of marking
+    status, have the same probability of capture.
+
+4.  **No tag loss.** No marked animal loses its mark between the two sampling occasions.
+
+5.  **No missed tags.** All marked animals are correctly identified in the second sample.
+
+## Sampling protocols
+
+While the estimator $\widehat{N}$ in @eq-NhatBasic is intuitively
+appealing, its properties (bias and precision) cannot be investigated
+unless the sampling scheme that results in the observed data is fully
+specified. There are many sampling protocols, the most common being:
+
+-   **Direct Sampling.** In direct sampling method the sample sizes ($n_1$
+    and $n_2$) are specified in advance.}
+-   **Inverse sampling.** In Inverse Sampling, sampling continues until a
+    certain number of marks is obtained.
+
+For each of these protocols, fish can be sampled with or without replacement giving:    
+    
+-   **Hypergeometric Sampling.** In this methods sampling occurs without
+    replacement;
+-   **Binomial sampling.** In the binomial model (sampling
+    with replacement); and
+
+
+Modern statistical methods for capture-recapture data consider the number of animals
+in each capture history to be a realization of a multinomial distribution, which is a 
+generalization of the binomial sampling methods.
+
+## Estimation
+
+### Maximum likelihood estimation
+
+Once the sampling model has been established, the standard method of
+obtaining the estimator is Maximum Likelihood Estimation (MLE). The likelihood equations
+for the various sampling protocols is shown in @tbl-est-summary.
+
+Maximum Likelihood Estimators asymptotically unbiased and fully efficient
+(i.e., make use of all of the data and results in the smallest possible standard error).
+It turns out that for all the sampling schemes
+discussed above that the estimator $\widehat{N}$ from @eq-NhatBasic is
+the MLE.
+
+While the MLE is optimal in large samples, it can be severely biased with smaller sample
+sizes because of the presence of $m_2$ in the denominator. Indeed, when $E[m_2]$ is small,
+there is a fairly large probability that no marks would be observed
+(i.e., $m_2=0$) and $\widehat{N}=\infty$. Chapman (1951) suggested a
+simple modification to the estimator as shown in @tbl-est-summary.
+**Add reference here to Rivest's work on determining the optimal correction factor**.
+
+These modifications removes most of the bias, and Robson and Regier (1964)
+showed that the approximate residual bias (when $n_1+n_2 < N$) is
+$$b=E\left[\frac{\widehat{N}_{HU}-N}{N}\right] = E\left[- \exp \left( - \frac{(n_1+1)(n_2+1)}{N}\right)\right]$$
+If $E[m_2]>4$, the residual relative bias is less than 2% of the
+abundance. To allow for variation in the observed $m_2$ around its
+expected value, Robson and Regier (1964) recommend that studies have
+$m_2>7$ to be 95% confident that the $E[m_2]>4$ and that the residual
+relative bias in $\widehat{N}_{HU}$ is negligible.
+This is equivalent to ensuring that $n_1 n_2 > 4N$ as outlined
+by Robson and Regier (1964).
+
+
+| Sampling Model              | Likelihood                                                                                                                                                                                                                | Bias adjusted estimator                                                                                                                   | Estimated variance                                                                                                                     |
+|----------------|----------------|----------------------|------------------|
+| Direct Hypergeometric       | $\frac{\binom{n_1}{m_2} \binom{N-n_1}{n_2-m_2}}{\binom{N}{n_2}}$                                                                                                                                                          | $\widehat{N} _{HU}=\frac{(n_1+1)(n_2+1)}{(m_2+1)}-1$                                                                                      | $\widehat{v}_{HU} = \frac{(n_1+1)(n_2+1)(n_1-m_2)(n_2-m_2)}{(m_2+1)^2(m_2+2)}$                                                         |
+|                             |                                                                                                                                                                                                                           |                                                                                                                                           |                                                                                                                                        |
+| Direct Binomial             | $\binom{n_2}{m_2}\left(\frac{n_1}{N}\right)^{m_2}\left( 1-\frac{n_1}{N}\right)^{n_2-m_2}$                                                                                                                                 | $\widehat{N}_{BU} = \frac{n_1(n_2+1)}{m_2+1}$                                                                                             | $\widehat{v}_{BU} = \frac{n_1^2 (n_2+1) (n_2-m_2)}{(m_2+1)^2 (m_2+2)}$                                                                 |
+|                             |                                                                                                                                                                                                                           |                                                                                                                                           |                                                                                                                                        |
+| Inverse Hypergeometric      | $\frac{\binom{n_1}{m_2-1}\binom{N-n_1}{n_2-m_2}}{\binom{N}{n_2-1}} \times \frac{n_1-m_2+1}{N-n_2+1}$                                                                                                                      | $\widehat{N}_{IHU} = \frac{(n_1+1)n_2}{m_2}-1$                                                                                            | to be added later                                                                                                                      |
+|                             |                                                                                                                                                                                                                           |                                                                                                                                           |                                                                                                                                        |
+| Inverse Binomial            | $\binom{n_2-1}{m_2-1} \left(\frac{n_1}{N}\right)^{m_2}\left( 1-\frac{n_1}{N}\right)^{n_2-m_2}$                                                                                                                            | $\widehat{N}_{IBU} = \frac{n_1 n_2}{m_2}$                                                                                                 | $\widehat{v}_{IBU} = \frac{n_1^2 n_2 (n_2-m_2)}{m_2^2(m_2+1)}$                                                                         |
+|                             |                                                                                                                                                                                                                           |                                                                                                                                           |                                                                                                                                        |
+| Capture History Multinomial | $\binom{N}{n_{00},n_{01},n_{10},n_{11}} \times$ $\left( (1-p_1)(1-p_2) \right)^{n_{00}} \times$ $\left( p_1(1-p_2) \right)^{n_{10}} \times$ $\left( (1-p_1)p_2 \right)^{n_{01}} \times$ $\left( p_1 p_2 \right)^{n_{11}}$ | $\widehat{N}_{MN} = \frac{{\left( {n_{11} + n_{10} } \right)\left( {n_{11} + n_{01} } \right)}}{{n_{11} }} =$ $\frac{{n_1 n_2 }}{{m_2 }}$ | $\widehat{v}_{MN} = \frac{{n_1 n_2 }}{{m_2 }}\frac{{\left( {n_2 - m_2 } \right)}}{{m_2 }}\frac{{\left( {n_1 - m_2 } \right)}}{{m_2 }}$ |
+
+: Summary of sampling models, bias adjusted estimators, and estimated
+variance of estimators {#tbl-est-summary}
+{tbl-colwidths="\[15,30,25,35\]"}
+
+
+Chapman (1951) also derived the variance of the hypergeometric
+estimator and expressed it as:
+$$V \left( \widehat{N}_{HU} \right) = N^2 \left(  E[m_2]^{-1} + 2E[m_2]^{-2} + 6E[m_2]^{-3} \right)$$
+If $E[m_2]$ is small, then the variance is large. For example if
+$E[m_2]=10$, then the relative standard error
+($RSE=\frac{SE}{estimate})$) is over 35% and a 95% confidence interval
+will only be accurate to within 70% of the true value of $N$!
+A discussion of sample size requirements is presented in 
+@sec-SampSize. 
+
+In cases where the marked fraction is very small (i.e., $n_1 << N$) or
+when sampling is done with replacement (e.g. when animals are observed
+rather than physically captured), the binomial model of Bailey (1951,
+1952) may be used as summarized in @tbl-est-summary. Seber (1982, p. 61)
+also points out that the Bailey estimator may be appropriate when
+complete mixing of marked and unmarked animals takes places and a
+systematic sample rather than a simple random sample is taken. The
+Bailey adjusted estimator has comparable residual bias to the Chapman
+adjusted estimator and is not reported here. In most practical
+situations, there is little difference between the hypergeometric and
+binomial sampling model estimates or estimated variances.
+
+In inverse sampling, the number of recaptures ($m_2$) to be obtained is
+fixed in advance and the size of the second sample ($n_2$) is now
+random. This was considered by Bailey (1951), Chapman (1951), Robson
+(1979); summarized by Seber (1982, Section 3.8); and results are
+presented in @tbl-est-summary. Both inverse sampling methods are more
+efficient (i.e., for a given precision 
+of the estimated abundance, the expected sample size required
+to obtain this precision  under inverse sampling is smaller 
+than that required under direct sampling) than their direct sampling
+counterparts, but the gain in efficiency is, in practice, negligible.
+The primary disadvantage of inverse sampling is that with poor planning,
+the expected sample size could be very large. Seber (1982) summarizes
+an alternate sampling scheme in which the number of unmarked individuals
+captured in the second sample is fixed.
+
+Seber (1982) discusses the case of random sample sizes and notes that in
+practice one would condition upon the observed values so that these
+previous models are still appropriate. One can also think of a model
+where the number of fish in the four possible tag histories is random
+which naturally evolves into more complex studies with multi-samples
+from both open and closed populations.
+
+In the multinomial model, the counts in the four possible capture histories is
+considered to arrive from a multinomial model. This multinomial model is
+the predominant paradigm in current capture-recapture methodology and will
+be used in the remainder of this monograph. The derivation of the
+results under the multinomial sampling protocol is found in
+@sec-multinomial-complete and the results are also summarized in
+@tbl-est-summary.
+
+In some cases, despite best efforts, no recapture are observed, i.e.,
+$m_2=0$. While the MLE is nonsensical, the adjusted estimators of
+@tbl-est-summary do provide "estimates" but these will be of very poor
+precision. Alternatively, Bell (1974) showed that under the
+hypergeometric sampling model
+$$P(m_2=0) = \frac{(N-n_1)! (N-m_2)!}{N! (N-n_1-n_2)!}$$ and suggested
+solving $P(m_2=0)=.5$ as an estimator of $N$ with the solutions to
+$P(m_2=0)=.025$ and $P(m_2=0)=.975$ as 95% confidence bounds for $N$.
+While this works in theory, the resulting estimator has such poor
+precision that the practical application of this results is doubtful.
+
+Finally, it should be noted, that most sampling plan do not fall exactly
+into any of the above categories. In many practical plans, the amount of
+effort (e.g. person-days) is specified for both the initial and second
+sample, and the number of fish that are captured depends on chance
+events within that period of effort and should be considered random.
+
+In most studies, results from any of the estimators are similar
+enough that the practitioner should not be too concerned about the choice
+of appropriate model -- error in the estimates attributable to other
+problems in the experiment such as assumptions not being satisfied
+exactly will likely be an order of magnitude greater than any
+differences in estimates of abundance or precision among the model
+formulations.
+
+### Conditional likelihood estimation
+
+While the MLE are fully efficient, an alternate estimator can be derived
+that conditions on the observed fish only. Huggins (1989) provides the theory for the conditional
+multinomial which uses only the observed fish to estimate catchabilities and
+abundance is estimated using a Horvitz-Thompson type estimator (@sec-multinomial-conditional)
+
+Its main usage is when catchability depends upon individual covariates
+(e.g., fish length) which is unknown for fish never caught. 
+
+In the case of no individual covariates, the conditional likelihood estimators
+reduce to the full likelihood estimators with no loss of efficiency (i.e., same
+standard errors), so in practice, the conditional likelihood approach
+can always be used and is the basis for estimators found in the *Petersen* package. 
+See @sec-multinomial-conditional for more details.
+
+### Confidence intervals
+
+Confidence intervals for the abundance can be computed in a number of
+ways.
+
+#### Large sample Wald interval
+
+This method relies upon the asymptotic normality of $\widehat{N}$ and
+the usual large-sample, asymptotic, normal-theory based confidence
+interval is: $$\widehat{N} \pm z_{\alpha/2} SE_{\widehat{N}}$$
+
+However, this interval is not recommended for standard usage for two
+reasons:
+
+-   The distribution of $\widehat{N}$ is typically skewed with a long
+    right tail;
+-   There is a very strong positive correlation between $\widehat{N}$
+    and the estimated $SE$. This implies that when $\widehat{N}$ is
+    below the true population value, the $SE$ tends to also be smaller
+    than the true $SE$ and the resulting confidence interval is too
+    narrow, and vice verso.
+
+Many authors have suggested modifications to improve upon the
+large-sample asymptotic result above.
+
+#### Logarithmic transform
+
+Programs such as *MARK* compute a confidence interval on the logarithm
+of $\widehat{N}$ and then invert the corresponding interval.
+
+$$ \widehat{\theta} = \log{\widehat{N}}$$
+$$ se_{\widehat{\theta}} = \frac{se_{\widehat{N}}}{\widehat{N}}$$ The
+confidence interval for $\log{\widehat{N}}$ is found as
+$$\widehat{\theta} \pm z_{\alpha/2} se_{\widehat{\theta}}$$ and then the confidence
+interval for $\widehat{N}$ is found by
+re-inverting the above interval
+$$\exp{(\widehat{\theta} - z_{\alpha/2} se_{\widehat{\theta}})}~ to~
+  \exp{(\widehat{\theta} + z_{\alpha/2} se_{\widehat{\theta}})}$$
+
+#### Inverse transformation
+
+Ricker (1975) suggest first using a simple inverse transform, then
+finding a confidence interval based upon $1/\widehat{N}$, and
+then re-inverting the resulting confidence interval, i.e., first
+compute:
+
+$$ \widehat{\theta} = \frac{1}{\widehat{N}}$$
+$$ se_{\widehat{\theta}} = \frac{se_{\widehat{N}}}{\widehat{N}^2}$$ Then
+find a confidence interval for $1/N$ based upon the transformed values,
+$$\widehat{\theta} \pm z_{\alpha/2} se_{\widehat{\theta}}$$ and finally
+then the confidence
+interval for $\widehat{N}$ is found by re-inverting the above interval
+$$\frac{1}{\widehat{\theta} + z_{\alpha/2} se_{\widehat{\theta}}}~ to ~
+  \frac{1}{\widehat{\theta} - z_{\alpha/2} se_{\widehat{\theta}}}$$
+
+#### Inverse cube-root transform
+
+The inverse approximation above appears to work fairly well, but Sprott
+(1981) used likelihood theory to show that the inverse-cube-root
+transform more effectively captured the skewness in the sampling
+distribution. His procedure is very similar to the above:
+$$ \widehat{\theta} = \frac{1}{\widehat{N}^{\frac{1}{3}}}= \frac{1}{\sqrt[3]{\widehat{N}}}$$
+$$ se_{\widehat{\theta}} = \frac{se_{\widehat{N}}}{3 \widehat{N}^{4/3}}$$
+The confidence interval for $1/N^{1/3}$ is found as
+$$\widehat{\theta} \pm z_{\alpha/2} se_{\widehat{\theta}}$$ and then
+then the confidence
+interval for $\widehat{N}$ is found by re-inverting the above interval
+$$\frac{1}{(\widehat{\theta} + z_{\alpha/2} se_{\widehat{\theta}})^3}~ to
+  \frac{1}{(\widehat{\theta} - z_{\alpha/2} se_{\widehat{\theta}})^3}$$
+
+#### Bootstrapping
+
+Bootstrapping is easy to implement when data is collected as capture-histories 
+(rather than the summary statistics)
+because each fish is represented by an individual capture history. A resampling of the
+capture-histories then represents a bootstrap sample; estimates can be computed
+for each bootstrap sample, and the usually methods for determining confidence
+intervals from bootstrap samples can be used.
+
+#### Bayesian credible intervals
+
+**Add more details later**
+
+#### Profile intervals
+
+While the transformation methods have the advantage of simplicity with
+the computations easily done by hand, a likelihood method uses the
+likelihood function directly to capture the skewness. Standard
+likelihood theory shows that the **profile confidence interval** is
+found by finding all values of $N$ such that:
+$$-2 l(N) - 2 l(\widehat{N}) \le \chi^2_{\alpha}$$
+
+However, in the conditional likelihood methods. $N$ does NOT appear
+directly in the likelihood and so these methods are not relevant
+
+#### Which method to choose?
+
+All transformation methods should give similar results when the number
+of marks returned is reasonable. The methods could give quite different
+answers in cases when only a few marks are returned (say less than 20).
+However, in these cases, the differences in results among the confidence
+interval methods is small relative to the (unknown) biases and
+uncertainties from assumptions failures (such as non-mixing) that are
+still resident in the study.
+
+The *Petersen* package created for this monograph used the logarithmic transformation to compute
+the confidence intervals for $N$.
+
+It should be noted that confidence intervals only capture the
+uncertainty in the estimate due to sampling -- it does NOT capture
+uncertainty due to failure of assumptions, problems in the study,
+or other problems with the study.
+
+## Software
+
+A simple internet search will find much software that can compute the Petersen estimator because
+the computations are so simple. However, these packages seldom take a coherent modeling strategy for
+the more complex models for Petersen studies. Similarly, the data structures seldom
+are consistent with modern software for capture-recapture studies (e.g., MARK).
+
+Consequently, the *Petersen* *R* package has been developed to use a 
+consistent methodology (conditional maximum likelihood estimation) with a 
+consistent data frame work (capture histories). This package is available
+from the usual *R* repositories.
+
+The *VGAM* (Yee et al., 2015) package also adopts the conditional likelihood approach for the closed
+population models with 2+ sample times, of which Petersen studies are simple cases.
+The use of this package is illustrated in @sec-vgam-package.
+
+The *MARK* program (and *RMark* which calls *MARK*) could be used for the simple 
+Petersen studies, including the conditional likelihood approach. The use of this
+package is illustrated in @sec-mark-package.
+
+
+## Example - Estimating the number of fish in Rödli Tarn
+
+Ricker (1975) gives an example of work by Knut Dahl on estimating the
+number of brown trout (*Salmo truitta*) in some small Norwegian tarns.
+Between 100 and 200 trout were caught by seining, marked by removing a
+fin (an example of a batch mark) and distributed in a systematic fashion
+around the tarn to encourage mixing. A total of $n_1=109$ fish were
+captured, clipped and released, $n_2=177$ fish were captured at the
+second occasion, and $m_2=57$ marked fish were recovered.
+
+The data are available in the *data_rodli* data frame in the *Petersen*
+package and can be accessed in the usual fashion:
+
+```{r}
+#| echo: true
+#| warning: false
+#| message: false
+#| collapse: true
+
+library(Petersen)
+data(data_rodli)
+
+data_rodli
+```
+
+The data frame consists of (at least) two columns:
+
+- a variable *cap_hist* with the two digit capture history (a character vector) -
+- a variable *freq* that contains the number of fish in each capture history.
+
+Additional columns can be present in the data frame for attributes of the fish such as sex, length etc.
+
+The data frame can have a separate row for each fish (each with *freq=1*), or a summary as shown above.
+
+You can construct the capture histories from the summary statistics as shown below:
+
+```{r}
+#| echo: true
+#| warning: false
+#| message: false
+
+cap_hist <- Petersen::n1_n2_m2_to_cap_hist( n1=109, n2=177, m2=57)
+cap_hist
+```
+
+### Petersen estimate {#sec-petersen-rodli-mt}
+
+We find the Petersen estimator of abundance using the conditional
+likelihood approach used in the *Petersen* package in two steps (the reason for the two steps will be explained later):
+
+In the first step, the conditional-likelihood model is fit to the data:
+
+```{r}
+#| echo: true
+#| warning: false
+#| message: false
+#| collapse: true
+
+rodli.fit.mt <- Petersen::LP_fit(data_rodli, p_model=~..time)
+```
+
+
+The *LP_fit()* function takes the data frame of capture histories seen earlier and
+a model for the capture probabilities (the *p_model* argument). The model for the capture probabilities
+can refer to any variable in the data frame (e.g., sex) or to several special variables such as *..time*
+which refer to the two time periods. Some knowledge of how *R* sets up the *design matrix* given the data frame is helpful
+in deciding how to specify *p_model* in more complex situations involving stratification and is discussed later.
+
+In the standard Petersen estimator, we allow the capture probabilities to vary across
+the two sampling events. Consequently, the  *p_model* was specified as *p_model=~..time*.
+
+A summary of the fit is given in a data frame
+
+```{r}
+#| echo: true
+#| warning: false
+#| message: false
+#| collapse: true
+
+rodli.fit.mt$summary
+```
+
+The value of the conditional likelihood, number of parameters in the conditional likelihood (just the two 
+capture probabilities) and the number of observed fish (sum of the *freq* column) are also presented.
+Notice that in the conditional likelihood approach, the abundance is NOT a parameter in the likelihood and
+so is not counted in the model summary table.
+
+In the second step, we obtain estimates of overall abundance using the *LP_est()* function 
+and the *N_hat* argument. Here there is no stratification
+or other groupings of the data, so the formula for *N_hat* is *~1* indicating that we should find the estimated abundance for 
+the entire population. (In later sections, we will obtain abundance estimates for individual strata as well).
+
+```{r}
+#| echo: true
+#| warning: false
+#| message: false
+#| collapse: true
+
+
+rodli.est.mt <- Petersen::LP_est(rodli.fit.mt, N_hat=~1)
+```
+
+
+This again gives a data frame with the estimated abundance.
+
+```{r}
+#| echo: true
+#| warning: false
+#| message: false
+#| collapse: true
+rodli.est.mt$summary
+```
+
+The estimated abundance is `r round(rodli.est.mt$summary$N_hat)` (SE
+`r round(rodli.est.mt$summary$N_hat_SE)`) fish computed as:
+
+$\widehat{N}=\frac{109 \times 177}{57}=338$.
+
+The 95% confidence interval for $N$ was computed using a logarithmic
+transformation is `r round(rodli.est.mt$summary$N_hat_LCL)` to
+`r round(rodli.est.mt$summary$N_hat_UCL)` fish.
+
+The relative standard error (RSE) is found as
+$$RSE =\frac{SE}{estimate}=\frac{25.5}{338.5}=.075$$
+
+is similar to the approximation that
+$$RSE \approx \frac{1}{\sqrt(marks~recovered)}=\frac{1}{\sqrt{57}}=.13$$
+
+While the process of specifying a model for the capture probabilities and for the abundance estimate
+may seem a bit convoluted, its real power will become apparent when more complex cases involving stratification
+are discussed later.
+
+
+### Applying a bias correction {#sec-petersen-rodli-chapman}
+
+The Chapman modifications can be applied as outlined in
+@tbl-est-summary. This can be implemented by adding a single "new" fish
+with capture history "11" to the existing data frame.
+
+```{r}
+#| collapse: true
+data(data_rodli)
+rodli.chapman <- plyr::rbind.fill(data_rodli,
+                    data.frame(cap_hist="11", 
+                               freq=1, 
+                               comment="Added for Chapman"))
+
+rodli.chapman
+```
+
+Then this adjusted data is passed to the *Petersen* package and the two step procedure is again followed:
+
+```{r}
+#| echo: true
+#| warning: false
+#| message: false
+#| collapse: true
+
+rodli.fit.mt.chap <- Petersen::LP_fit(rodli.chapman, p_model=~..time)
+rodli.est.mt.chap <- Petersen::LP_est(rodli.fit.mt.chap, N=~1)
+```
+
+
+```{r}
+#| echo: true
+#| warning: false
+#| message: false
+#| collapse: true
+rodli.est.mt.chap$summary
+```
+
+The bias-corrected estimate of the abundance is
+`r round(rodli.est.mt.chap$summary$N_hat)` (SE
+`r round(rodli.est.mt.chap$summary$N_hat_SE)`) fish.
+
+
+### A model with equal capture probabilities {#sec-petersen-rodli-m0}
+
+It is also possible to fit a model where the capture probabilities are
+equal at both sampling events. This is specified by changing the
+specification for the model for $p$ from $p=\sim ..time$ to $p=\sim 1$:
+
+```{r}
+#| echo: true
+#| warning: false
+#| message: false
+#| collapse: true
+
+rodli.fit.m0 <- Petersen::LP_fit(data_rodli, p_model=~1)
+rodli.est.m0 <- Petersen::LP_est(rodli.fit.m0, N_hat=~1)
+```
+
+This gives the estimates:
+
+```{r}
+#| echo: true
+#| warning: false
+#| message: false
+#| collapse: true
+rodli.est.m0$summary
+```
+
+Now the estimated abundance is `r round(rodli.est.m0$summary$N_hat)` (SE
+`r round(rodli.est.m0$summary$N_hat_SE)`) fish.
+
+However, a comparison of the model fits using AICc (@tbl-rodli-aictab),
+shows that this model has much less support than the traditional
+estimator with unequal capture probabilities:
+
+```{r}
+#| echo: true
+#| warning: false
+#| message: false
+#| collapse: true
+
+rodli.aictab <- Petersen::LP_AICc( 
+  rodli.fit.mt,
+  rodli.fit.m0)
+
+```
+
+
+```{r}
+#| echo: false
+#| warning: false
+#| message: false
+#| label: tbl-rodli-aictab
+#| tbl-cap: "Model comparison for the Rodli dataset"
+
+ft_aictab(rodli.aictab, widths=c("1"=1.5))
+
+```
+
+Notice the $N$ is not part of the conditional likelihood and so is not counted as a parameter.
+
+In general, models with equal capture probability over sampling events are seldom sensible from a biological
+perspective.
+
+
+
+```{r}
+#| echo: false
+##########################################################################################################
+##########################################################################################################
+##########################################################################################################
+##########################################################################################################
+```
+
+
+

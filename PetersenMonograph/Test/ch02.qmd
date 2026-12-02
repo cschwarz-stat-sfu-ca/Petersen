@@ -1,0 +1,48 @@
+---
+title: "Chapter 02"
+toc: true
+toc-depth: 3
+---
+
+
+# Introduction
+
+In the late 1890's, Petersen (1896) estimated exploitation probabilities
+and the abundance of fish living in enclosed bodies of water. His
+methods have been widely adopted and the Petersen-method is among the
+most widely used methods in fisheries management.
+
+Similar methods were used by Laplace (1793) to estimate the population
+of France based on birth registries; by Lincoln (1930) to estimate the
+abundance of ducks from band returns; and by Jackson (1933) to estimate
+the density of tsetse flies.
+
+The Petersen-method is the simplest of more general capture-recapture
+methods which are extensively reviewed in Williams et al. (2002).
+Despite the Petersen method's simplicity, many of the properties of the estimator, 
+and the effects of violations of assumptions are similar to these more complex capture-recapture
+studies. Consequently, a firm understanding of the basic principles
+learned from studying this method are extremely useful to develop an
+intuitive understanding of the larger class of studies.
+
+The purpose of this monograph is to bring together a wide body of older
+and newer literature on the design and analysis of the "simple"
+two-sample capture-recapture study. This monograph builds upon the
+comprehensive summaries found in Ricker (1975), Seber (1982), Seber and Schofield (2023),
+and William et al (2002), and incorporates newer works that have not yet
+summarized. While the primary emphasis is on the application to
+fisheries management, the methods are directly applicable to many other
+situations.
+
+Computer software has revolutionized many aspects of data analysis. A
+workbook accompanies this monograph to assist in the
+design and analysis of the Petersen studies. As well, the *Petersen* package in *R* 
+is available for download.
+
+Following Stigler's law of eponymy <https://en.wikipedia.org/wiki/Stigler%27s_law_of_eponymy>, Goudie and Goudie (2007)
+investigated the origin of the Petersen estimator and identified additional scientists whose early work
+on marking and estimating fish populations deserves more credit than it has received.
+
+
+
+

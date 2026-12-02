@@ -1,0 +1,69 @@
+---
+title: "The Petersen-Estimator (and much more) for Two-Sample Capture-Recapture Studies with Applications to Fisheries Management"
+toc: true
+toc-depth: 3
+---
+
+```{r}
+#| echo: false
+#| warning: false
+#| message: false
+ 
+library(AICcmodavg)
+library(binom)
+library(BTSPAS)
+library(flextable)
+library(ggplot2)
+library(insight)
+library(knitr)
+library(multimark)
+library(Petersen)
+library(recapr)
+library(RMark)
+library(splines)
+library(SPAS)
+library(tidyverse)
+library(VGAM)
+
+# special formatting functions etc
+ft_aictab <- function(aictab, widths=NULL){
+   # make a flex table from aic table
+  
+  ft <- flextable::flextable(aictab)
+  if(!is.null(widths))ft <- flextable::width(ft, j=as.numeric(names(widths)), width = widths)
+  ft <- flextable::colformat_double(ft, j=c("AICc","Delta","AICcWt"), digits=2)
+  ft <- flextable::set_header_labels(ft, "cond.ll"='Conditional log-likelihood',
+                            'n.parms'='# parms',
+                            'nobs'   ='# obs',
+                            'weight'='Model weight',
+                            "name_model"="Model specification")
+  ft
+}
+
+```
+
+
+```{r}
+#| echo: false
+#| warning: false
+#| message: false
+#| include: false
+
+# We need to run the aictab function before lots of math, other wise it crashes.
+# This is a quick and dirty run.
+data(data_rodli)
+rodli.fit.m0 <- Petersen::LP_fit(data_rodli, p_model=~1)
+
+rodli.aictab <- Petersen::LP_AICc(
+  rodli.fit.m0)
+
+ft_aictab(rodli.aictab, widths=c("1"=1.5))
+
+```
+
+
+
+
+
+
+

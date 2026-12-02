@@ -28,43 +28,57 @@ export(logit)
 export(n1_n2_m2_to_cap_hist)
 export(split_cap_hist)
 import(ggplot2)
-importFrom(AICcmodavg,AICcCustom)
-importFrom(AICcmodavg,modavgCustom)
-importFrom(BTSPAS,TimeStratPetersenDiagError_fit)
-importFrom(BTSPAS,TimeStratPetersenNonDiagErrorNP_fit)
+importFrom(AICcmodavg,
+  AICcCustom,
+  modavgCustom
+)
+importFrom(BTSPAS,
+  TimeStratPetersenDiagError_fit,
+  TimeStratPetersenNonDiagErrorNP_fit
+)
 importFrom(MASS,ginv)
 importFrom(Matrix,bdiag)
 importFrom(SPAS,SPAS.fit.model)
 importFrom(bbmle,mle2)
-importFrom(checkmate,assert_character)
-importFrom(checkmate,assert_numeric)
+importFrom(checkmate,
+  assert_character,
+  assert_numeric
+)
 importFrom(formula.tools,is.one.sided)
 importFrom(graphics,hist)
 importFrom(msm,deltamethod)
 importFrom(numDeriv,hessian)
-importFrom(plyr,ddply)
-importFrom(plyr,is.formula)
-importFrom(plyr,l_ply)
-importFrom(plyr,ldply)
-importFrom(plyr,llply)
+importFrom(plyr,
+  ddply,
+  is.formula,
+  l_ply,
+  ldply,
+  llply
+)
 importFrom(reshape2,melt)
 importFrom(rlang,.data)
-importFrom(stats,as.formula)
-importFrom(stats,coef)
-importFrom(stats,dnorm)
-importFrom(stats,model.matrix)
-importFrom(stats,na.pass)
-importFrom(stats,optim)
-importFrom(stats,qnorm)
-importFrom(stats,quantile)
-importFrom(stats,rbeta)
-importFrom(stats,rnorm)
-importFrom(stats,runif)
-importFrom(stats,sd)
-importFrom(stats,var)
-importFrom(stats,xtabs)
-importFrom(stringr,fixed)
-importFrom(stringr,str_split_fixed)
+importFrom(stats,
+  as.formula,
+  coef,
+  dnorm,
+  model.matrix,
+  na.pass,
+  optim,
+  qnorm,
+  quantile,
+  rbeta,
+  rnorm,
+  runif,
+  sd,
+  var,
+  xtabs
+)
+importFrom(stringr,
+  fixed,
+  str_split_fixed
+)
 importFrom(tidyr,pivot_wider)
-importFrom(utils,head)
-importFrom(utils,tail)
+importFrom(utils,
+  head,
+  tail
+)

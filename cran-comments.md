@@ -1,3 +1,11 @@
+## 2026.12.3 Release
+
+Resubmit to unarchive from CRAN
+Fix any issues with migration to JAGS 5.x.y
+Minor typographical error corrected.
+No new functionality added.
+
+
 ## 2025.3.1 Release
 
 Add new function to generate capture histories from summary statistics.

@@ -1,9 +1,9 @@
 Package: Petersen
 Type: Package
 Title: Estimators for Two-Sample Capture-Recapture Studies
-Version: 2025.11.1
-Date: 2025-11-01
-Authors@R: person("Carl", "Schwarz", email = "cschwarz.stat.sfu.ca@gmail.com", role = c("aut", "cre"))
+Version: 2026.12.3
+Date: 2026-12-03
+Authors@R: person("Carl", "Schwarz", email = "cschwarz.stat.sfu.ca@gmail.com", role = c("aut", "cre", "cph"))
 Description: A comprehensive implementation of Petersen-type estimators
     and its many variants for two-sample capture-recapture studies.
     A conditional likelihood approach is used that allows
@@ -14,7 +14,6 @@ Description: A comprehensive implementation of Petersen-type estimators
 License: GPL-2
 Encoding: UTF-8
 LazyData: true
-RoxygenNote: 7.3.3
 Roxygen: list(markdown = TRUE)
 Imports:
     AICcmodavg,
@@ -39,6 +38,7 @@ Depends:
     R (>= 2.10)
 Suggests: 
     knitr,
+    quarto,
     rmarkdown,
     R.rsp
 VignetteBuilder: 
@@ -48,3 +48,4 @@ VignetteBuilder:
     quarto
 URL: https://github.com/cschwarz-stat-sfu-ca/Petersen
 BugReports: https://github.com/cschwarz-stat-sfu-ca/Petersen/issues
+Config/roxygen2/version: 8.1.2

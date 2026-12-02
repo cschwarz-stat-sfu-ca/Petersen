@@ -1,0 +1,77 @@
+---
+title: "The Petersen-Estimator (and much more) for Two-Sample Capture-Recapture Studies with Applications to Fisheries Management"
+toc: true
+toc-depth: 3
+---
+
+
+# Installation & Change log 
+
+## Installation
+
+The *Petersen* package can be installed from CRAN in the usual way.
+
+The development version can be installed from within *R* using:
+
+```{R}
+#| echo: true
+#| eval: false
+
+devtools::install_github("cschwarz-stat-sfu-ca/Petersen", 
+                        dependencies = TRUE,
+                        build_vignettes = TRUE)
+```
+
+## Access to accompanying workbook
+
+The accompanying workbook is available in the external data directory of the package and can copied to your working directory using:
+
+```{R}
+#| echo: true
+#| eval: true
+
+extdata.dir <- system.file("extdata", package="Petersen")
+extdata.dir
+extdata.list <- list.files(extdata.dir)
+extdata.list
+
+# Uncomment the following to copy the PetersenWorkbook to your working directory.
+#file.copy(from=file.path(extdata.dir, "PetersenWorkbook-2006-01-20.xls"), to=getwd())
+
+
+```
+
+## Change log
+
+```{R}
+#| echo: false
+#| warning: false
+#| message: false
+
+change.csv <- textConnection(
+"Date,Item,Changes
+2025-03-01, a, Added n1_n2_m2_to_cap_hist() function to generate capture histories summary statistics
+2024-06-01, a, Added new example of forward-reverse capture-recapture (lower Fraser coho)
+2024-06-01, b, Added chapter on use of multimark when you have left and right photographs and cannot match left and right to the same animal.
+2023-12-01, a, Updates for CRAN submission. No new functionality or examples.
+2023-05-01, a, First Release
+")
+
+change <- read.csv(change.csv, header=TRUE, as.is=TRUE, strip.white=TRUE)
+change$Date[ duplicated(change$Date)] <- NA
+
+change$Item <- NULL
+
+ft <- flextable::flextable(change)
+ft <- flextable::width(ft, j=1, width=1)
+#ft <- flextable::width(ft, j=2, width=0.5)
+ft <- flextable::width(ft, j=2, width=5)
+ft
+
+```
+
+
+
+
+
+
