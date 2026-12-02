@@ -10,3 +10,4 @@ CRAN-SUBMISSION
 revdep
 .github
 vignettes/*_files
+^\.github$
