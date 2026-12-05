@@ -35,7 +35,7 @@ Imports:
     tidyr,
     utils
 Depends: 
-    R (>= 2.10)
+    R (>= 4.0)
 Suggests: 
     knitr,
     quarto,
@@ -49,3 +49,4 @@ VignetteBuilder:
 URL: https://github.com/cschwarz-stat-sfu-ca/Petersen
 BugReports: https://github.com/cschwarz-stat-sfu-ca/Petersen/issues
 Config/roxygen2/version: 8.1.2
+SystemRequirements: JAGS (>= 5.0.0)
