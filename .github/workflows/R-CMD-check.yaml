@@ -38,25 +38,28 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y build-essential gfortran libblas-dev liblapack-dev pkg-config wget
-          wget -O JAGS-5.0.2.tar.gz "https://sourceforge.net/projects/mcmc-jags/files/JAGS/5.x/Source/JAGS-5.0.2.tar.gz/download"
-          tar -xzf JAGS-5.0.2.tar.gz
-          cd JAGS-5.0.2
+          wget -O /tmp/JAGS-5.0.2.tar.gz "https://sourceforge.net/projects/mcmc-jags/files/JAGS/5.x/Source/JAGS-5.0.2.tar.gz/download"
+          tar -xzf /tmp/JAGS-5.0.2.tar.gz -C /tmp
+          cd /tmp/JAGS-5.0.2
           ./configure --prefix=/usr/local
           make -j$(nproc)
-          sudo make install
+           sudo make install
           sudo ldconfig
+          rm -rf /tmp/JAGS-5.0.2 /tmp/JAGS-5.0.2.tar.gz
 
       - name: Install JAGS 5.x (macOS)
         if: runner.os == 'macOS'
         run: |
           curl -fL -o JAGS-5.0.2-universal.pkg "https://sourceforge.net/projects/mcmc-jags/files/JAGS/5.x/macOS/JAGS-5.0.2-universal.pkg/download"
           sudo installer -pkg JAGS-5.0.2-universal.pkg -target /
+          rm -f /tmp/JAGS-5.0.2-universal.pkg
 
       - name: Install JAGS 5.x (Windows)
         if: runner.os == 'Windows'
         run: |
           curl.exe -fL -o JAGS-5.0.2.exe "https://sourceforge.net/projects/mcmc-jags/files/JAGS/5.x/Windows/Rtools45/JAGS-5.0.2.exe/download"
           Start-Process -FilePath .\JAGS-5.0.2.exe -ArgumentList "/S" -Wait
+          Remove-Item "$env:RUNNER_TEMP\JAGS-5.0.2.exe"
 
       - uses: r-lib/actions/setup-pandoc@v2
 
