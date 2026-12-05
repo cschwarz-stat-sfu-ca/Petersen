@@ -53,12 +53,18 @@ jobs:
           hdiutil attach JAGS-5.0.0.dmg
           sudo installer -pkg /Volumes/JAGS-5.0.2/JAGS-5.0.2-universal.pkg -target /
           hdiutil detach /Volumes/JAGS-5.0.2
+          curl -L -o JAGS-5.0.0.dmg "https://sourceforge.net/projects/mcmc-jags/files/JAGS/5.x/Mac%20OS%20X/JAGS-5.0.0.dmg/download"
+          hdiutil attach JAGS-5.0.0.dmg
+          sudo installer -pkg /Volumes/JAGS-5.0.0/JAGS-5.0.0.pkg -target /
+          hdiutil detach /Volumes/JAGS-5.0.0
 
       - name: Install JAGS 5.x (Windows)
         if: runner.os == 'Windows'
         run: |
           curl.exe -L -o JAGS-5.0.0.exe "https://sourceforge.net/projects/mcmc-jags/files/JAGS/5.x/Windows/RTools45/JAGS-5.0.2.exe/download"
           Start-Process -FilePath .\JAGS-5.0.2.exe -ArgumentList "/S" -Wait
+          curl.exe -L -o JAGS-5.0.0.exe "https://sourceforge.net/projects/mcmc-jags/files/JAGS/5.x/Windows/JAGS-5.0.0.exe/download"
+          Start-Process -FilePath .\JAGS-5.0.0.exe -ArgumentList "/S" -Wait
 
       - uses: r-lib/actions/setup-pandoc@v2
 
