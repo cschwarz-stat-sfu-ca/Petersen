@@ -52,7 +52,7 @@ jobs:
         run: |
           curl -fL -o JAGS-5.0.2-universal.pkg "https://sourceforge.net/projects/mcmc-jags/files/JAGS/5.x/macOS/JAGS-5.0.2-universal.pkg/download"
           sudo installer -pkg JAGS-5.0.2-universal.pkg -target /
-          rm -f /tmp/JAGS-5.0.2-universal.pkg
+          rm -f JAGS-5.0.2-universal.pkg
 
       - name: Install JAGS 5.x (Windows)
         if: runner.os == 'Windows'

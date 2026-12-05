@@ -26,11 +26,12 @@ Added example of using multimark in user manual.
 * local OS X install, R 4.6.2
 * devtools::check_win_release()
 * devtools::check_win_devel()
-* usethis::use_github_action()
+* usethis::use_github_action() # after installing JAGS 5.x.y 
+  see https://github.com/cschwarz-stat-sfu-ca/Petersen/actions
 
 ## R CMD check results
 There were no ERRORs or WARNINGs in local OS X install, win_release(), win_devel().
-Rhub_check() often fails when trying to install rjags and jags. I don't think I can "fix" those issues.
+use_github_action() fails unless JAGS 5.x.y are also installed at run time.
 
 ## Reverse dependencies
 
