@@ -7,6 +7,7 @@ on:
 
 name: R-CMD-check.yaml
 
+
 permissions: read-all
 
 jobs:
@@ -32,12 +33,44 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
+      - name: Install JAGS 5.x
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential gfortran libblas-dev liblapack-dev pkg-config wget
+          wget -O JAGS-5.0.0.tar.gz "https://sourceforge.net/projects/mcmc-jags/files/JAGS/5.x/Source/JAGS-5.0.0.tar.gz/download"
+          tar -xzf JAGS-5.0.0.tar.gz
+          cd JAGS-5.0.0
+          ./configure --prefix=/usr/local
+          make -j$(nproc)
+          sudo make install
+          sudo ldconfig
+
+      - name: Install JAGS 5.x (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          curl -L -o JAGS-5.0.0.dmg "https://sourceforge.net/projects/mcmc-jags/files/JAGS/5.x/Mac%20OS%20X/JAGS-5.0.0.dmg/download"
+          hdiutil attach JAGS-5.0.0.dmg
+          sudo installer -pkg /Volumes/JAGS-5.0.0/JAGS-5.0.0.pkg -target /
+          hdiutil detach /Volumes/JAGS-5.0.0
+
+      - name: Install JAGS 5.x (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          curl.exe -L -o JAGS-5.0.0.exe "https://sourceforge.net/projects/mcmc-jags/files/JAGS/5.x/Windows/JAGS-5.0.0.exe/download"
+          Start-Process -FilePath .\JAGS-5.0.0.exe -ArgumentList "/S" -Wait
+
       - uses: r-lib/actions/setup-pandoc@v2
 
       - uses: r-lib/actions/setup-r@v2
         with:
           r-version: ${{ matrix.config.r }}
           http-user-agent: ${{ matrix.config.http-user-agent }}
+
+      - name: Install rjags 5.x
+        run: |
+          install.packages("rjags", repos = c("https://ku-awdc.github.io/drat", "https://cloud.r-project.org"))
+        shell: Rscript {0}
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
