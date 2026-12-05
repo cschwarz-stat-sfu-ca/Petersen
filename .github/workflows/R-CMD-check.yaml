@@ -57,9 +57,10 @@ jobs:
       - name: Install JAGS 5.x (Windows)
         if: runner.os == 'Windows'
         run: |
-          curl.exe -fL -o JAGS-5.0.2.exe "https://sourceforge.net/projects/mcmc-jags/files/JAGS/5.x/Windows/Rtools45/JAGS-5.0.2.exe/download"
-          Start-Process -FilePath .\JAGS-5.0.2.exe -ArgumentList "/S" -Wait
-          Remove-Item "$env:RUNNER_TEMP\JAGS-5.0.2.exe"
+          $installer = Join-Path $env:RUNNER_TEMP "JAGS-5.0.2.exe"
+          curl.exe -fL -o $installer "https://sourceforge.net/projects/mcmc-jags/files/JAGS/5.x/Windows/Rtools45/JAGS-5.0.2.exe/download"
+          Start-Process -FilePath $installer -ArgumentList "/S" -Wait
+          Remove-Item $installer -Force -ErrorAction SilentlyContinue
 
       - uses: r-lib/actions/setup-pandoc@v2
 
